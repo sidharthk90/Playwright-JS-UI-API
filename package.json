@@ -1,0 +1,22 @@
+{
+  "name": "playwright-js-ui-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:listAllTests": "npx playwright test --list",
+    "test:employeeFlowTest": "npx playwright test tests/ui --workers=1 --project=chromium",
+    "test:userApiTest": "npx playwright test tests/api",
+    "test:allure": "playwright test && npm run allure:generate && npm run allure:open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "allure-playwright": "^3.4.5"
+  }
+}
