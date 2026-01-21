@@ -1,11 +1,11 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-// const dotenv = require('dotenv');
+const dotenv = require('dotenv');
 
-// dotenv.config({
-//   // path : `./env/.env.dev2`,
-//   path : `./env/.env.${process.env.ENV}`,
-// })
+dotenv.config({
+  // path : `./env/.env.dev2`,
+  path : `./env/.env.${process.env.ENV}`,
+})
 
 /**
  * Read environment variables from file.
@@ -22,7 +22,7 @@ export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: false,
-  retries: 2,
+  // retries: 2,
   reporter: [
     ['list'],
     ['html'],

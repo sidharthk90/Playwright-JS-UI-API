@@ -7,8 +7,11 @@
     "test": "npx playwright test",
     "test:listAllTests": "npx playwright test --list",
     "test:employeeFlowTest": "npx playwright test tests/ui --workers=1 --project=chromium",
-    "test:userApiTest": "npx playwright test tests/api",
-    "test:allure": "playwright test && npm run allure:generate && npm run allure:open"
+    "test:pokemonApiTest": "npx playwright test tests/api/pokemon.api.spec.js --workers=1",
+    "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "allure open ./allure-report",
+    "clean:allure": "rm -rf allure-results allure-report",
+    "test:allure": "npm run clean:allure && npx playwright test && npm run allure:generate && npm run allure:open"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +20,10 @@
   "devDependencies": {
     "@playwright/test": "^1.57.0",
     "@types/node": "^25.0.3",
-    "allure-playwright": "^3.4.5"
+    "allure-playwright": "^3.4.5",
+    "dotenv": "^17.2.3"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.2.0"
   }
 }
